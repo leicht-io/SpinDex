@@ -107,17 +107,17 @@ This folder contains the [sensor pin setup and wiring diagram](documentation/pin
 ---
 
 ### Hardware (hardware/carrier-board)
-This folder contains the custom carrier board PCB design (KiCad) that
-piggybacks the M5Stack StampS3 module and the TCRT5000 IR sensor front end
-on a single board. See its own [README](hardware/carrier-board/README.md)
-for the schematic writeup, BOM, and what's left before fabrication.
+This folder contains the custom carrier board (KiCad 10): the M5Stack StampS3
+is soldered onto it, and the IR LED, receiver and comparator are built in, so no
+FC-51 module is needed. See its own [README](hardware/carrier-board/README.md)
+for the circuit, BOM, assembly and the enclosure changes it needs.
 
 ---
 
 Please note that this project is in progress and prone to change. The following tasks needs to be implemented before i consider the SpinDex finished.
 
 - tests (started — see the web app's `yarn test` and the µController's `pio test -e native`; coverage is still thin, mostly the pure logic so far).
-- custom-made PCB (in progress, see `hardware/carrier-board` — not yet routed or fabricated).
+- custom-made PCB (in progress, see `hardware/carrier-board` — designed and routed, not yet built).
 
 Feel free to develop further on the project and create PRs if, necessary. I would be happy to cooperate with others on the device.
 
