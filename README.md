@@ -1,5 +1,5 @@
 # SpinDex
-SpinDex is a small RPM measurement tool for the Beogram 4000 series. With a printed clip it also fits the Beogram 3000, 3300 and 3500.
+SpinDex is a small RPM measurement tool for the Beogram 4000 series. With a printed clip it also fits the Beogram 3000, 3300 and 3500, and with a taller one the 5500, 6500 and 7000.
 The main focus is to verify that the turntable is restored correctly and maintains the correct speed over an extended period.
 The code is written to run on the M5Stack StampS3 (ESP32-S3) but could easily be ported to other microcontrollers and architectures.
 
@@ -13,6 +13,7 @@ This folder contains the printable enclosure:
 - `spindex_top.stl`: the lid.
 - `spindex_spacer.stl`: an optional insert (about 2.8 mm thick) that clips into the base's jaw. The chassis width differs between production variants of the Beogram 4000, 4002 and 4004: print the base as-is for one width, and add the spacer to fit the other.
 - `spindex_beogram3300_clip.stl`: an L-shaped clip that mounts SpinDex on the front edge of a Beogram 3000, 3300 or 3500. Tested and verified on the BG3000, BG3300 and BG3500.
+- `spindex_beogram5500_clip.stl`: the same clip for the 28 mm cabinet edge of a Beogram 5500, 6500 or 7000. Printed and tested.
 
 ![SpinDex enclosure](3d-files/spindex.PNG)
 
@@ -32,6 +33,19 @@ These turntables have no upright chassis edge for the jaw to hook onto, so the c
 - **Fit**: the opening is 12.5 mm, for a tight grip on a 12.75 mm chassis edge. The clip's tongue and two rails go into the base's jaw, in place of `spindex_spacer.stl`.
 - **Printing**: print it flat, as the STL loads, with supports under the two tabs and the lower leg. Use 100% infill: the block at the front is a counterweight (about 62 g in PLA) that keeps SpinDex from tipping towards the platter.
 - **Mounting**: push the clip onto the front edge, in front of the middle of the platter where the deck is narrowest, with the two tabs on top of the deck. Then slide SpinDex down onto it. Turn the platter by hand once to check that nothing touches before starting the motor.
+
+#### Beogram 5500, 6500 and 7000 clip
+These share the layout of the Beogram 3300 but have a taller cabinet, so the clip has a taller opening. The part that holds SpinDex is the same.
+
+![Illustration of SpinDex mounted on a Beogram 5500 with the clip](3d-files/spindex_beogram5500_mounted.png)
+
+| The clip, seen from the turntable side | Close-up of the clip on the front edge |
+|---|---|
+| ![Beogram 5500 clip](3d-files/spindex_beogram5500_clip.png) | ![Close-up of the mounted clip](3d-files/spindex_beogram5500_mounted_closeup.png) |
+
+- **Fit**: the opening is 27.75 mm, for a tight grip on a 28 mm cabinet edge. The lower leg reaches 3.25 mm below the edge, so the turntable needs at least that much room above the table. As with the other clip, it takes the place of `spindex_spacer.stl`.
+- **Printing**: use 100% infill, since the block at the front is a counterweight (about 73 g in PLA for the whole clip). Printed flat, as the STL loads, it needs supports under the two tabs and the front block.
+- **Mounting**: as for the Beogram 3300 clip above. Centre it on the platter, away from the PLAY marking at the right end of the front panel.
 
 ---
 
