@@ -1,5 +1,5 @@
 # SpinDex
-SpinDex is a small RPM measurement tool for the Beogram 4000 series.
+SpinDex is a small RPM measurement tool for the Beogram 4000 series. With a printed clip it also fits the Beogram 3000, 3300 and 3500.
 The main focus is to verify that the turntable is restored correctly and maintains the correct speed over an extended period.
 The code is written to run on the M5Stack StampS3 (ESP32-S3) but could easily be ported to other microcontrollers and architectures.
 
@@ -12,12 +12,26 @@ This folder contains the printable enclosure:
 - `spindex_bottom.stl`: the base. It holds the electronics and sensor, and its curved jaw hooks onto the turntable chassis.
 - `spindex_top.stl`: the lid.
 - `spindex_spacer.stl`: an optional insert (about 2.8 mm thick) that clips into the base's jaw. The chassis width differs between production variants of the Beogram 4000, 4002 and 4004: print the base as-is for one width, and add the spacer to fit the other.
+- `spindex_beogram3300_clip.stl`: an L-shaped clip that mounts SpinDex on the front edge of a Beogram 3000, 3300 or 3500. Tested and verified on the BG3000, BG3300 and BG3500.
 
 ![SpinDex enclosure](3d-files/spindex.PNG)
 
 | Exploded: lid, base and spacer | Assembled with the spacer fitted |
 |---|---|
 | ![Exploded view](3d-files/spindex_exploded.png) | ![Assembled with spacer](3d-files/spindex_assembled_spacer.png) |
+
+#### Beogram 3000, 3300 and 3500 clip
+These turntables have no upright chassis edge for the jaw to hook onto, so the clip grips the front edge of the deck and SpinDex slides down onto it. The Beogram 3000 meant here is the tangential model from the 1980s.
+
+![Illustration of SpinDex mounted on a Beogram 3300 with the clip](3d-files/spindex_beogram3300_mounted.png)
+
+| The clip, seen from the turntable side | Close-up of the clip on the front edge |
+|---|---|
+| ![Beogram 3300 clip](3d-files/spindex_beogram3300_clip.png) | ![Close-up of the mounted clip](3d-files/spindex_beogram3300_mounted_closeup.png) |
+
+- **Fit**: the opening is 12.5 mm, for a tight grip on a 12.75 mm chassis edge. The clip's tongue and two rails go into the base's jaw, in place of `spindex_spacer.stl`.
+- **Printing**: print it flat, as the STL loads, with supports under the two tabs and the lower leg. Use 100% infill: the block at the front is a counterweight (about 62 g in PLA) that keeps SpinDex from tipping towards the platter.
+- **Mounting**: push the clip onto the front edge, in front of the middle of the platter where the deck is narrowest, with the two tabs on top of the deck. Then slide SpinDex down onto it. Turn the platter by hand once to check that nothing touches before starting the motor.
 
 ---
 
