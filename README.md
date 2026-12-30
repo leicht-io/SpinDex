@@ -87,9 +87,11 @@ Releases are listed in `web-app/app/core/changelog.ts`. Its newest entry must ma
 ---
 
 ### µController Source Code (controller-source)
-This folder contains the source code for the microcontroller. The RPM edge-counting/calculation logic is split out into a hardware-free class (`src/logic/RpmCounter`) with its own unit tests, runnable on the host (no board needed) via `pio test -e native`.
+This folder contains the source code for the microcontroller. The RPM logic is split out into two hardware-free classes (`src/logic/BarFilter` and `src/logic/RpmCounter`) with their own unit tests, runnable on the host (no board needed) via `pio test -e native`.
 
-Every 500 ms the firmware sends the current RPM two ways: as a Bluetooth notification, and as a line like `rpm:33.33` on the StampS3's own USB-C port. The web app reads those lines over Web Serial, and `pio device monitor` or the Arduino Serial Plotter can show them too.
+An interrupt times each bar of the strobe ring to the microsecond, and the RPM is worked out once per full revolution. A false bar is ignored and a missed one is filled in, since either would put that revolution off by about 4%.
+
+Every 500 ms the firmware sends the current RPM two ways: as a Bluetooth notification, and as a line like `rpm:33.333` on the StampS3's own USB-C port. The web app reads those lines over Web Serial, and `pio device monitor` or the Arduino Serial Plotter can show them too.
 
 The firmware's version is the web app's: `scripts/firmware_version.py` reads it from `web-app/package.json` at build time, so a release bumps one number (see the web app section) and the sensor reports the version of the app it shipped with. The web app reads it on connecting and shows it in the status bar. Over Bluetooth it's the Firmware Revision String (`0x2A26`) in the standard Device Information Service (`0x180A`). Over USB the app sends a `version` line and the firmware answers with a line like `version:2.3.0`, which it also prints on startup. You can type `version` into `pio device monitor` to check it. Firmware from before 2.3.0 doesn't report a version, and the app shows it as unknown. Firmware built without `web-app/package.json` next to it reports `unversioned`.
 

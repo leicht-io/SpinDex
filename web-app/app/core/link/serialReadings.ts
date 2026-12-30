@@ -6,11 +6,11 @@
 
 import { parseFirmwareVersion } from './firmwareVersion';
 
-// The firmware always prints two decimals, so a line cut short by a full
-// TX buffer can't pass for a whole one: `rpm:33.3` fails, and so do two
-// lines run together where the newline was dropped (`rpm:3rpm:33.33`). Any
-// debug messages sharing the port fail too.
-const READING_LINE = /^rpm:(\d+\.\d{2})$/;
+// The firmware prints three decimals, and older versions two. Fewer means the
+// line was cut short by a full TX buffer:
+// `rpm:33.3` fails, and so do two lines run together where the newline was
+// dropped (`rpm:3rpm:33.333`). Any debug messages sharing the port fail too.
+const READING_LINE = /^rpm:(\d+\.\d{2,})$/;
 
 // Readings the device buffered while nothing was reading the port (cable
 // in, page not connected) all arrive at once when it opens, up to ~20s
