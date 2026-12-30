@@ -10,6 +10,7 @@ This mono repository is divided into multiple sub-repositories, explained below:
 ### 3D Files (3d-files):
 This folder contains the printable enclosure:
 - `spindex_bottom.stl`: the base. It holds the electronics and sensor, and its curved jaw hooks onto the turntable chassis.
+- `spindex_bottom_pcb.stl`: the base for the custom [carrier board](hardware/carrier-board/README.md), in place of `spindex_bottom.stl`. The lid, spacer and clips are the same. Not printed or tested yet.
 - `spindex_top.stl`: the lid.
 - `spindex_spacer.stl`: an optional insert (about 2.8 mm thick) that clips into the base's jaw. The chassis width differs between production variants of the Beogram 4000, 4002 and 4004: print the base as-is for one width, and add the spacer to fit the other.
 - `spindex_beogram3300_clip.stl`: an L-shaped clip that mounts SpinDex on the front edge of a Beogram 3000, 3300 or 3500. Tested and verified on the BG3000, BG3300 and BG3500.
@@ -101,9 +102,11 @@ Releases are listed in `web-app/app/core/changelog.ts`. Its newest entry must ma
 ---
 
 ### µController Source Code (controller-source)
-This folder contains the source code for the microcontroller. The RPM edge-counting/calculation logic is split out into a hardware-free class (`src/logic/RpmCounter`) with its own unit tests, runnable on the host (no board needed) via `pio test -e native`.
+This folder contains the source code for the microcontroller. The RPM logic is split out into two hardware-free classes (`src/logic/BarFilter` and `src/logic/RpmCounter`) with their own unit tests, runnable on the host (no board needed) via `pio test -e native`.
 
-Every 500 ms the firmware sends the current RPM two ways: as a Bluetooth notification, and as a line like `rpm:33.33` on the StampS3's own USB-C port. The web app reads those lines over Web Serial, and `pio device monitor` or the Arduino Serial Plotter can show them too.
+An interrupt times each bar of the strobe ring to the microsecond, and the RPM is worked out once per full revolution. A false bar is ignored and a missed one is filled in, since either would put that revolution off by about 4%.
+
+Every 500 ms the firmware sends the current RPM two ways: as a Bluetooth notification, and as a line like `rpm:33.333` on the StampS3's own USB-C port. The web app reads those lines over Web Serial, and `pio device monitor` or the Arduino Serial Plotter can show them too.
 
 The firmware's version is the web app's: `scripts/firmware_version.py` reads it from `web-app/package.json` at build time, so a release bumps one number (see the web app section) and the sensor reports the version of the app it shipped with. The web app reads it on connecting and shows it in the status bar. Over Bluetooth it's the Firmware Revision String (`0x2A26`) in the standard Device Information Service (`0x180A`). Over USB the app sends a `version` line and the firmware answers with a line like `version:2.3.0`, which it also prints on startup. You can type `version` into `pio device monitor` to check it. Firmware from before 2.3.0 doesn't report a version, and the app shows it as unknown. Firmware built without `web-app/package.json` next to it reports `unversioned`.
 
@@ -121,17 +124,17 @@ This folder contains the [sensor pin setup and wiring diagram](documentation/pin
 ---
 
 ### Hardware (hardware/carrier-board)
-This folder contains the custom carrier board PCB design (KiCad) that
-piggybacks the M5Stack StampS3 module and the TCRT5000 IR sensor front end
-on a single board. See its own [README](hardware/carrier-board/README.md)
-for the schematic writeup, BOM, and what's left before fabrication.
+This folder contains the custom carrier board (KiCad 10): the M5Stack StampS3
+is soldered onto it, and the IR LED, receiver and comparator are built in, so no
+FC-51 module is needed. See its own [README](hardware/carrier-board/README.md)
+for the circuit, BOM and assembly. It needs its own base, `spindex_bottom_pcb.stl`.
 
 ---
 
 Please note that this project is in progress and prone to change. The following tasks needs to be implemented before i consider the SpinDex finished.
 
 - tests (started — see the web app's `yarn test` and the µController's `pio test -e native`; coverage is still thin, mostly the pure logic so far).
-- custom-made PCB (in progress, see `hardware/carrier-board` — not yet routed or fabricated).
+- custom-made PCB (in progress, see `hardware/carrier-board` — designed and routed, not yet built).
 
 Feel free to develop further on the project and create PRs if, necessary. I would be happy to cooperate with others on the device.
 

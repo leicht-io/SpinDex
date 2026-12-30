@@ -3,7 +3,8 @@ import { createSerialReadingParser, parseReadingLine, parseVersionLine, SETTLE_M
 
 describe('parseReadingLine', () => {
     it('reads a reading line', () => {
-        expect(parseReadingLine('rpm:33.33')).toBe(33.33);
+        expect(parseReadingLine('rpm:33.333')).toBe(33.333);
+        expect(parseReadingLine('rpm:33.33')).toBe(33.33); // older firmware
         expect(parseReadingLine('rpm:0.00')).toBe(0);
         expect(parseReadingLine('rpm:1250.00')).toBe(1250);
     });

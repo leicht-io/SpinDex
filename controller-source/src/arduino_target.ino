@@ -1,12 +1,10 @@
 #define BLUETOOTH_ENABLED           true
 #define SERIAL_ENABLED              true
-#define TIMER0_INTERVAL_MS          1
-#define _TIMERINTERRUPT_LOGLEVEL_   0
 
 #include "data/SerialComm.h"
 #include "data/Bluetooth.h"
+#include "logic/BarFilter.h"
 #include "logic/RpmCounter.h"
-#include "ESP32TimerInterrupt.h"
 
 const long baudRate = 115200;
 // FC-51 IR obstacle avoidance module (LM393 comparator, ~2-30cm
@@ -19,16 +17,19 @@ const long baudRate = 115200;
 // change was needed here when swapping sensors.
 const byte irSensorPin = 1; // G1 on M5Stack StampS3
 
-// Edge-counting + RPM math itself lives in RpmCounter (src/logic), kept
-// free of Arduino.h so it can be unit-tested on the host (see
-// test/test_rpm_counter) -- this .ino only wires it up to the real GPIO
-// pin and clock.
-RpmCounter rpmCounter(/* stepsPerRevolution */ 24, /* stallTimeoutMs */ 1000);
+// The ISR below only notes when each bar arrived, to the microsecond.
+// emitRPMLoop picks the times up from a queue and does the math. The logic of
+// both is in src/logic, which has host-side unit tests (see test/README).
+BarFilter barFilter(/* minQuietUs */ 4000);
+RpmCounter rpmCounter(/* stepsPerRevolution */ 24, /* stallTimeoutUs */ 1000000);
+
+// Room for several seconds of bars at 45 RPM (18 per second). emitRPMLoop
+// normally empties it twice a second.
+QueueHandle_t barQueue;
 
 TaskHandle_t emitRPMTask;
 SerialComm serialComm = SerialComm();
 Bluetooth bluetooth = Bluetooth();
-ESP32Timer ITimer0(0);
 
 void initialDevice() {
     if(SERIAL_ENABLED) {
@@ -55,30 +56,32 @@ void initialDevice() {
 
  void emitRPMLoop(void *pvParameters) {
     for (;;) {
-        emitRPM(rpmCounter.rpm());
+        uint32_t barUs;
+        while (xQueueReceive(barQueue, &barUs, 0) == pdTRUE) {
+            rpmCounter.addBar(barUs);
+        }
+
+        emitRPM(rpmCounter.rpm(micros()));
         bluetooth.checkConnection();
 
         delay(500);
     }
 }
 
-bool IRAM_ATTR TimerHandler0(void * timerNo) {
-    rpmCounter.update(digitalRead(irSensorPin) == HIGH, millis());
+void IRAM_ATTR onSensorChange() {
+    const uint32_t nowUs = micros();
 
-    return true;
+    if (barFilter.accept(digitalRead(irSensorPin) == HIGH, nowUs)) {
+        xQueueSendFromISR(barQueue, &nowUs, NULL);
+    }
 }
 
 void setup(void) {
     pinMode(irSensorPin, INPUT);
     initialDevice();
 
-	// Setting up interrupt
-	if (ITimer0.attachInterruptInterval(TIMER0_INTERVAL_MS * 100, TimerHandler0)) {
-		Serial.print(F("Starting  ITimer0, millis() = "));
-		Serial.println(millis());
-	} else {
-		Serial.println(F("Can't start ITimer0. Select another freq. or timer"));
-    }
+    barQueue = xQueueCreate(128, sizeof(uint32_t));
+    attachInterrupt(digitalPinToInterrupt(irSensorPin), onSensorChange, CHANGE);
 
    xTaskCreatePinnedToCore(emitRPMLoop, "emitRPMTask", 10000, NULL, 1, &emitRPMTask, 1);
 }

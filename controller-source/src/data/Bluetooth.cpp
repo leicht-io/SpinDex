@@ -86,7 +86,7 @@ void Bluetooth::init() {
 }
 
 void Bluetooth::sendValue(double RPM) {
-    sensorCharacteristic->setValue(String(RPM).c_str());
+    sensorCharacteristic->setValue(String(RPM, 3).c_str());
     sensorCharacteristic->notify();
 
     delay(20);

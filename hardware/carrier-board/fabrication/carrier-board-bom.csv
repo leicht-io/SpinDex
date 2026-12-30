@@ -1,0 +1,17 @@
+Ref,Qty,Value,Footprint,MPN,LCSC,Fitted by
+C1,1,10uF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,C15850,JLCPCB (top)
+C2,1,100nF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,C49678,JLCPCB (top)
+C3,1,10nF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,C1710,JLCPCB (top)
+C4,1,100pF,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,,C1790,JLCPCB (top)
+D1,1,IR333-A,IR_LED_5mm_FormedLeads,Everlight IR333-A,C264290,"by hand (long leads, underside)"
+D2,1,yellow-green,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,,C2292,JLCPCB (top)
+Q1,1,PT334-6B,IR_Receiver_5mm_FormedLeads,Everlight PT334-6B,C369188,"by hand (long leads, underside)"
+R1,1,100R,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17408,JLCPCB (top)
+R2,1,47k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17713,JLCPCB (top)
+"R3,R9",2,1k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17513,JLCPCB (top)
+R4,1,10k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17414,JLCPCB (top)
+R7,1,12k,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17444,JLCPCB (top)
+R8,1,4.7M,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,C17674,JLCPCB (top)
+RV1,1,10k,Potentiometer_Bourns_TC33X_Vertical,Bourns TC33X-2-103E,C719176,by hand (underside)
+U1,1,M5Stack StampS3,Stamp-S3_Castellated,M5Stack S007,,by hand (module)
+U2,1,LM393,SOIC-8_3.9x4.9mm_P1.27mm,LM393DR2G,C7955,JLCPCB (top)
