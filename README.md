@@ -10,6 +10,7 @@ This mono repository is divided into multiple sub-repositories, explained below:
 ### 3D Files (3d-files):
 This folder contains the printable enclosure:
 - `spindex_bottom.stl`: the base. It holds the electronics and sensor, and its curved jaw hooks onto the turntable chassis.
+- `spindex_bottom_pcb.stl`: the base for the custom [carrier board](hardware/carrier-board/README.md), in place of `spindex_bottom.stl`. The lid, spacer and clips are the same. Not printed or tested yet.
 - `spindex_top.stl`: the lid.
 - `spindex_spacer.stl`: an optional insert (about 2.8 mm thick) that clips into the base's jaw. The chassis width differs between production variants of the Beogram 4000, 4002 and 4004: print the base as-is for one width, and add the spacer to fit the other.
 - `spindex_beogram3300_clip.stl`: an L-shaped clip that mounts SpinDex on the front edge of a Beogram 3000, 3300 or 3500. Tested and verified on the BG3000, BG3300 and BG3500.
@@ -112,7 +113,7 @@ This folder contains the [sensor pin setup and wiring diagram](documentation/pin
 This folder contains the custom carrier board (KiCad 10): the M5Stack StampS3
 is soldered onto it, and the IR LED, receiver and comparator are built in, so no
 FC-51 module is needed. See its own [README](hardware/carrier-board/README.md)
-for the circuit, BOM, assembly and the enclosure changes it needs.
+for the circuit, BOM and assembly. It needs its own base, `spindex_bottom_pcb.stl`.
 
 ---
 

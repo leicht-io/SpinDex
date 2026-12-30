@@ -6,16 +6,21 @@ One board for the whole sensor: the M5Stack StampS3 is soldered flat onto it, an
 
 KiCad 10, 2 layers, 1.6 mm, 65.4 x 35.2 mm. ERC, DRC and schematic parity are all clean. **It has not been built yet**, so order a small batch first.
 
-## It does not fit the current enclosure base yet
+## It needs its own enclosure base
 
-The board follows the 15 degree slope of the existing StampS3 cradle, and uses the existing sensor holes, trimmer hole and screw post. Two things in `3d-files/spindex_bottom.stl` need changing before it goes in:
+Print `3d-files/spindex_bottom_pcb.stl` instead of `spindex_bottom.stl`. The lid and spacer are unchanged.
 
-| Where | Now | Needed |
+| The board in its base | USB-C opening |
+|---|---|
+| ![Carrier board in the base](../../3d-files/spindex_bottom_pcb_board.png) | ![USB-C opening](../../3d-files/spindex_bottom_pcb_usb.png) |
+
+| Where | `spindex_bottom.stl` | `spindex_bottom_pcb.stl` |
 |---|---|---|
-| Cradle between the two rails | 18.0 mm wide | at least 20.8 mm (the board is 20.4 mm there, so the solder pads stay reachable) |
-| USB-C opening | sized for a StampS3 lying directly on the cradle | about 1.7 mm higher (board thickness plus solder) |
+| Between the cradle's rails | 18.0 mm | 20.8 mm, for the 20.4 mm board |
+| USB-C opening | for a StampS3 lying directly on the cradle | same shape, 1.7 mm higher |
+| Screw post | upright, at 15 degrees to the board | square to the board, with a shoulder that carries it. Same 3.0 mm hole, about 8 mm deep |
 
-Checked against the STLs, everything else clears, including the lid. The post meets the board at 15 degrees, so the screw needs a small wedge-shaped washer.
+The board follows the 15 degree slope of the cradle, and its rectangular cutout fits over the wall that stops the StampS3 sliding back. In the 3D models the board clears the base by at least 0.2 mm and the lid by 0.5 mm. **The base has not been printed yet.**
 
 ## Circuit
 
@@ -41,7 +46,8 @@ Checked against the STLs, everything else clears, including the lid. The post me
 1. SMD parts on top, then RV1 on the underside.
 2. StampS3: line up the pads, tack two corners, then solder the rest. Only `G1`, `G2`, `GND` and `3V3` are connected, the others just hold it. Then check with a meter for bridges between `3V3` and `G46`, and between `G1` and `G2`. A bridge to `G46` can stop the boot button from working.
 3. D1 and Q1 go in from the **underside**, on long leads. Form the leads so the bodies sit in the two 5 mm holes in the enclosure floor, about 3 to 4 mm further out than the pads. Trim the joints on top to 1.5 mm or less, the lid is close.
-4. Set RV1: measure `VREF` and `PHOTO` against `GND`. Put `VREF` halfway between the `PHOTO` readings over a dark and a bright bar. The turning direction may be opposite to the FC-51.
+4. Put the board in the base: USB end first, with the other end lifted, then lower it over the wall and the post. Fasten it with a screw that fits the 3.0 mm hole, at most 8 mm into the post, and a washer of 9 mm or more. The hole in the board is 6.8 mm, so a normal M3 washer is too small.
+5. Set RV1: measure `VREF` and `PHOTO` against `GND`. Put `VREF` halfway between the `PHOTO` readings over a dark and a bright bar. The turning direction may be opposite to the FC-51.
 
 **Polarity:** the pads are marked. D1: `A` is the long lead, `K` the flat side. Q1: `C` is the collector, normally the short lead on the flat side. Check that against the datasheet of the part you buy.
 
